@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noorei Digital Agency</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; scroll-behavior: smooth; }
+    .hero-overlay { background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(30,58,138,0.85)); }
+    .full-page { min-height: calc(var(--vh, 1vh) * 100); }
+    .splash-screen { animation: splashOut 0.7s ease 2.3s forwards; }
+    .splash-mark { animation: splashIn 0.8s cubic-bezier(.22,1,.36,1) both; }
+    .brand-logo { display: block; width: auto; object-fit: contain; }
+    .brand-logo--splash { height: 13rem; max-width: min(19rem, 78vw); }
+    .brand-logo--nav { height: 3rem; max-width: 10rem; }
+    @keyframes splashIn { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes splashOut { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+    .lang-btn { border: 1px solid rgba(34,211,238,0.4); border-radius: 0.5rem; padding: 0.25rem 0.75rem; font-size: 0.8rem; font-weight: 600; transition: all 0.2s; }
+    .lang-btn:hover { background: rgba(34,211,238,0.15); }
+    .mobile-nav a { display: block; padding: 0.9rem 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body id="top" class="w-full min-h-screen bg-slate-900 text-white" style="background: rgb(15, 23, 42);">
+
+  <div class="splash-screen fixed inset-0 z-[100] flex items-center justify-center bg-slate-950">
+    <div class="splash-mark flex flex-col items-center gap-4">
+      <img src="noorei-brand-transparent.png" class="brand-logo brand-logo--splash" alt="NOORei">
+      <span data-t="splashLoading" class="text-xs tracking-[0.3em] uppercase" style="color: rgb(148, 163, 184);">جاري التحميل</span>
+    </div>
+  </div>
+
+  <nav class="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#top" class="flex items-center gap-3 group" style="color: rgb(34, 211, 238); font-weight: 700;">
+        <img src="noorei-brand-transparent.png" class="brand-logo brand-logo--nav transition group-hover:scale-105" alt="NOORei">
+      </a>
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex gap-6">
+          <a href="#services" data-t="navServices" class="text-sm hover:text-cyan-400 transition" style="color: rgb(226, 232, 240);">خدماتنا</a>
+          <a href="#about" data-t="navAbout" class="text-sm hover:text-cyan-400 transition" style="color: rgb(226, 232, 240);">من نحن</a>
+          <a href="#portfolio" data-t="navPortfolio" class="text-sm hover:text-cyan-400 transition" style="color: rgb(226, 232, 240);">معرض الأعمال</a>
+          <a href="#contact" data-t="navContact" class="text-sm hover:text-cyan-400 transition" style="color: rgb(226, 232, 240);">تواصل معنا</a>
+        </div>
+        <button id="lang-toggle" type="button" class="lang-btn text-cyan-400">EN</button>
+        <button id="mobile-toggle" type="button" class="md:hidden text-2xl text-cyan-400" aria-label="فتح القائمة" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="mobile-nav hidden md:hidden bg-slate-900/95 border-t border-white/10">
+      <a href="#services" data-t="navServices" style="color: rgb(226, 232, 240);">خدماتنا</a>
+      <a href="#about" data-t="navAbout" style="color: rgb(226, 232, 240);">من نحن</a>
+      <a href="#portfolio" data-t="navPortfolio" style="color: rgb(226, 232, 240);">معرض الأعمال</a>
+      <a href="#contact" data-t="navContact" style="color: rgb(226, 232, 240);">تواصل معنا</a>
+    </div>
+  </nav>
+
+  <header class="relative w-full full-page">
+    <img class="absolute inset-0 w-full h-full object-cover" loading="lazy"
+         src="https://images.pexels.com/photos/2047905/pexels-photo-2047905.jpeg?auto=compress&cs=tinysrgb&w=1280"
+         alt="Laptop partially opened, emitting vibrant multicolored lights in dark setting">
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="relative z-10 flex flex-col items-center justify-center text-center px-6 full-page">
+      <h1 data-t="heroTitle" class="font-bold max-w-3xl" style="color: rgb(255, 255, 255); font-size: 40px;">نحوّل أفكارك إلى واقع رقمي</h1>
+      <p data-t="heroSubtitle" class="mt-4 max-w-xl" style="color: rgb(203, 213, 225); font-size: 18px;">نصنع حضورك الرقمي ونحوّل أفكارك إلى نمو.</p>
+      <a href="#contact" data-t="heroCta" class="mt-8 inline-block px-8 py-3 rounded-lg font-medium transition hover:scale-105" style="background: rgb(6, 182, 212); color: rgb(15, 23, 42); font-weight: 600;">ابدأ مشروعك الآن</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="services" class="py-16 px-6">
+      <div class="max-w-6xl mx-auto">
+        <h2 data-t="servicesTitle" class="text-center font-bold mb-12" style="color: rgb(255, 255, 255); font-size: 28px;">خدماتنا</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="rounded-2xl overflow-hidden group" style="background: rgb(30, 41, 59);">
+            <img class="w-full h-44 object-cover group-hover:scale-105 transition duration-500" loading="lazy"
+                 src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Modern desk setup with neon lighting and a desktop computer">
+            <div class="p-5">
+              <h3 data-t="svcWebTitle" class="font-bold" style="color: rgb(241, 245, 249); font-size: 19px;">تصميم مواقع إلكترونية</h3>
+              <p data-t="svcWebDesc" class="mt-2 text-sm" style="color: rgb(148, 163, 184);">مواقع احترافية متجاوبة مع جميع الأجهزة بتصميم عصري وأداء عالي</p>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden group" style="background: rgb(30, 41, 59);">
+            <img class="w-full h-44 object-cover group-hover:scale-105 transition duration-500" loading="lazy"
+                 src="https://images.pexels.com/photos/11780441/pexels-photo-11780441.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Hand holding smartphone over app design sketches on papers">
+            <div class="p-5">
+              <h3 data-t="svcAppTitle" class="font-bold" style="color: rgb(241, 245, 249); font-size: 19px;">تصميم تطبيقات</h3>
+              <p data-t="svcAppDesc" class="mt-2 text-sm" style="color: rgb(148, 163, 184);">تطبيقات iOS و Android بواجهات سهلة الاستخدام وتجربة مستخدم مميزة</p>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden group" style="background: rgb(30, 41, 59);">
+            <img class="w-full h-44 object-cover group-hover:scale-105 transition duration-500" loading="lazy"
+                 src="https://images.pexels.com/photos/6214471/pexels-photo-6214471.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Minimalist online shopping setup with laptop, cart, and packages">
+            <div class="p-5">
+              <h3 data-t="svcStoreTitle" class="font-bold" style="color: rgb(241, 245, 249); font-size: 19px;">متاجر إلكترونية</h3>
+              <p data-t="svcStoreDesc" class="mt-2 text-sm" style="color: rgb(148, 163, 184);">متاجر متكاملة مع بوابات دفع وإدارة مخزون وتجربة شراء سلسة</p>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden group" style="background: rgb(30, 41, 59);">
+            <img class="w-full h-44 object-cover group-hover:scale-105 transition duration-500" loading="lazy"
+                 src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="A close-up of a hand with a pen analyzing data on colorful charts">
+            <div class="p-5">
+              <h3 data-t="svcManageTitle" class="font-bold" style="color: rgb(241, 245, 249); font-size: 19px;">إدارة المواقع والمتاجر</h3>
+              <p data-t="svcManageDesc" class="mt-2 text-sm" style="color: rgb(148, 163, 184);">إدارة شاملة لموقعك أو متجرك من تحديثات وصيانة وتحسين أداء</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="full-page flex items-center px-6 bg-slate-950/40">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 items-center w-full py-20">
+        <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+          <img class="w-full h-80 lg:h-[26rem] object-cover" loading="lazy"
+               src="https://images.pexels.com/photos/6803532/pexels-photo-6803532.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Team members brainstorming at work discussing a business strategy on a whiteboard.">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent"></div>
+        </div>
+        <div>
+          <span data-t="aboutKicker" class="inline-block text-sm font-medium tracking-widest uppercase mb-4" style="color: rgb(34, 211, 238);">من نحن</span>
+          <h2 data-t="aboutTitle" class="font-bold mb-5" style="color: rgb(255, 255, 255); font-size: 28px;">نصنع حضورك الرقمي بثقة</h2>
+          <p data-t="aboutText" class="leading-8" style="color: rgb(203, 213, 225);">نوري noorei وكالة رقمية تجمع بين التصميم الإبداعي والتقنية العملية. نساعد العلامات التجارية على بناء مواقع وتطبيقات ومتاجر إلكترونية واضحة، سريعة، وقريبة من جمهورها — من الفكرة الأولى حتى إطلاق تجربة رقمية متكاملة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="full-page flex flex-col justify-center px-6 bg-slate-950/40">
+      <div class="max-w-6xl mx-auto w-full py-20">
+        <h2 data-t="portfolioTitle" class="text-center font-bold mb-4" style="color: rgb(255, 255, 255); font-size: 28px;">معرض أعمالنا</h2>
+        <p data-t="portfolioSubtitle" class="text-center max-w-2xl mx-auto mb-12" style="color: rgb(203, 213, 225);">نماذج مختارة من مشاريع نوري noorei الرقمية</p>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="rounded-2xl overflow-hidden group" style="background: rgb(30, 41, 59);">
+            <img class="w-full h-52 object-cover group-hover:scale-105 transition duration-500" loading="lazy"
+                 src="https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="A well-organized design workspace with dual monitors and design software on display">
+            <div class="p-5">
+              <h3 data-t="portfolioTitle1" class="font-bold" style="color: rgb(241, 245, 249); font-size: 19px;">هوية رقمية عصرية</h3>
+              <p data-t="portfolioDesc1" class="mt-2 text-sm" style="color: rgb(148, 163, 184);">تصميم واجهة رقمية أنيقة تعكس شخصية العلامة التجارية</p>
+            </div>
+          </article>
+          <article class="rounded-2xl overflow-hidden group" style="background: rgb(30, 41, 59);">
+            <img class="w-full h-52 object-cover group-hover:scale-105 transition duration-500" loading="lazy"
+                 src="https://images.pexels.com/photos/3585088/pexels-photo-3585088.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Close-up of hands using a smartphone to browse a photo gallery app">
+            <div class="p-5">
+              <h3 data-t="portfolioTitle2" class="font-bold" style="color: rgb(241, 245, 249); font-size: 19px;">تجربة تطبيق ذكية</h3>
+              <p data-t="portfolioDesc2" class="mt-2 text-sm" style="color: rgb(148, 163, 184);">واجهة تطبيق سهلة الاستخدام بتجربة سلسة على الجوال</p>
+            </div>
+          </article>
+          <article class="rounded-2xl overflow-hidden group" style="background: rgb(30, 41, 59);">
+            <img class="w-full h-52 object-cover group-hover:scale-105 transition duration-500" loading="lazy"
+                 src="https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Minimalist image of a white shopping bag and mini cart">
+            <div class="p-5">
+              <h3 data-t="portfolioTitle3" class="font-bold" style="color: rgb(241, 245, 249); font-size: 19px;">متجر إلكتروني متكامل</h3>
+              <p data-t="portfolioDesc3" class="mt-2 text-sm" style="color: rgb(148, 163, 184);">متجر إلكتروني بتصفح واضح وتجربة شراء مريحة</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="full-page flex items-center px-6">
+      <div class="max-w-2xl mx-auto w-full py-20">
+        <h2 data-t="contactTitle" class="text-center font-bold mb-8" style="color: rgb(255, 255, 255); font-size: 28px;">تواصل معنا</h2>
+        <form id="contact-form" class="space-y-5">
+          <div>
+            <label data-t="labelName" for="c-name" class="block mb-1 text-sm" style="color: rgb(203, 213, 225);">الاسم</label>
+            <input id="c-name" type="text" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+          </div>
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label data-t="labelEmail" for="c-email" class="block mb-1 text-sm" style="color: rgb(203, 213, 225);">البريد الإلكتروني</label>
+              <input id="c-email" type="email" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            </div>
+            <div>
+              <label data-t="labelPhone" for="c-phone" class="block mb-1 text-sm" style="color: rgb(203, 213, 225);">رقم الجوال</label>
+              <input id="c-phone" type="tel" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            </div>
+          </div>
+          <div>
+            <label data-t="labelService" for="c-service" class="block mb-1 text-sm" style="color: rgb(203, 213, 225);">الخدمة المطلوبة</label>
+            <select id="c-service" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <option value="" data-t="selectPlaceholder">اختر الخدمة</option>
+              <option value="web" data-t="optWeb">تصميم موقع إلكتروني</option>
+              <option value="app" data-t="optApp">تصميم تطبيق</option>
+              <option value="store" data-t="optStore">متجر إلكتروني</option>
+              <option value="manage" data-t="optManage">إدارة مواقع ومتاجر</option>
+            </select>
+          </div>
+          <div>
+            <label data-t="labelMessage" for="c-message" class="block mb-1 text-sm" style="color: rgb(203, 213, 225);">رسالتك</label>
+            <textarea id="c-message" rows="4" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
+          </div>
+          <button data-t="submitBtn" type="submit" class="w-full py-3 rounded-lg font-medium transition hover:scale-[1.02]" style="background: rgb(6, 182, 212); color: rgb(15, 23, 42); font-weight: 600;">أرسل طلبك</button>
+        </form>
+        <p id="success-msg" class="hidden mt-4 text-center text-emerald-400 font-medium"></p>
+        <p id="error-msg" class="hidden mt-4 text-center text-red-400 font-medium"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 px-6 text-center" style="background: rgb(15, 23, 42);">
+    <p data-t="footerText" class="text-sm" style="color: rgb(100, 116, 139);">© 2026 NOORei — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Fix real mobile viewport height (100vh includes the browser UI bar on mobile)
+    function setVh() {
+      document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+    }
+    setVh();
+    window.addEventListener('resize', setVh);
+
+    // Mobile nav toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileToggle.addEventListener('click', () => {
+      const isHidden = mobileNav.classList.toggle('hidden');
+      mobileToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Language toggle
+    const translations = {
+      ar: {
+        langBtn: 'EN',
+        navServices: 'خدماتنا', navAbout: 'من نحن', navPortfolio: 'معرض الأعمال', navContact: 'تواصل معنا',
+        brandName: 'NOORei',
+        splashBrand: 'NOORei', splashLoading: 'جاري التحميل',
+        heroTitle: 'نحوّل أفكارك إلى واقع رقمي',
+        heroSubtitle: 'نصنع حضورك الرقمي ونحوّل أفكارك إلى نمو.',
+        heroCta: 'ابدأ مشروعك الآن',
+        servicesTitle: 'خدماتنا',
+        svcWebTitle: 'تصميم مواقع إلكترونية',
+        svcWebDesc: 'مواقع احترافية متجاوبة مع جميع الأجهزة بتصميم عصري وأداء عالي',
+        svcAppTitle: 'تصميم تطبيقات',
+        svcAppDesc: 'تطبيقات iOS و Android بواجهات سهلة الاستخدام وتجربة مستخدم مميزة',
+        svcStoreTitle: 'متاجر إلكترونية',
+        svcStoreDesc: 'متاجر متكاملة مع بوابات دفع وإدارة مخزون وتجربة شراء سلسة',
+        svcManageTitle: 'إدارة المواقع والمتاجر',
+        svcManageDesc: 'إدارة شاملة لموقعك أو متجرك من تحديثات وصيانة وتحسين أداء',
+        aboutKicker: 'من نحن',
+        aboutTitle: 'نصنع حضورك الرقمي بثقة',
+        aboutText: 'NOORei وكالة رقمية تجمع بين التصميم الإبداعي والتقنية العملية. نساعد العلامات التجارية على بناء مواقع وتطبيقات ومتاجر إلكترونية واضحة، سريعة، وقريبة من جمهورها — من الفكرة الأولى حتى إطلاق تجربة رقمية متكاملة.',
+        portfolioTitle: 'معرض أعمالنا',
+        portfolioSubtitle: 'نماذج مختارة من مشاريع نوري noorei الرقمية',
+        portfolioTitle1: 'هوية رقمية عصرية',
+        portfolioDesc1: 'تصميم واجهة رقمية أنيقة تعكس شخصية العلامة التجارية',
+        portfolioTitle2: 'تجربة تطبيق ذكية',
+        portfolioDesc2: 'واجهة تطبيق سهلة الاستخدام بتجربة سلسة على الجوال',
+        portfolioTitle3: 'متجر إلكتروني متكامل',
+        portfolioDesc3: 'متجر إلكتروني بتصفح واضح وتجربة شراء مريحة',
+        contactTitle: 'تواصل معنا',
+        labelName: 'الاسم', labelEmail: 'البريد الإلكتروني', labelPhone: 'رقم الجوال',
+        labelService: 'الخدمة المطلوبة', labelMessage: 'رسالتك',
+        submitBtn: 'أرسل طلبك',
+        footerText: '© 2026 NOORei — جميع الحقوق محفوظة',
+        successMsg: 'تم إرسال طلبك بنجاح! سنتواصل معك قريباً.',
+        errorMsg: 'حدث خطأ، يرجى المحاولة مرة أخرى.',
+        selectPlaceholder: 'اختر الخدمة',
+        optWeb: 'تصميم موقع إلكتروني', optApp: 'تصميم تطبيق', optStore: 'متجر إلكتروني', optManage: 'إدارة مواقع ومتاجر'
+      },
+      en: {
+        langBtn: 'عربي',
+        navServices: 'Services', navAbout: 'About', navPortfolio: 'Portfolio', navContact: 'Contact',
+        brandName: 'noorei',
+        splashBrand: 'noorei', splashLoading: 'Loading',
+        heroTitle: 'We Turn Your Ideas Into Digital Reality',
+        heroSubtitle: 'We build your digital presence and turn your ideas into growth.',
+        heroCta: 'Start Your Project Now',
+        servicesTitle: 'Our Services',
+        svcWebTitle: 'Website Design',
+        svcWebDesc: 'Professional responsive websites with modern design and high performance',
+        svcAppTitle: 'App Development',
+        svcAppDesc: 'iOS & Android apps with user-friendly interfaces and outstanding UX',
+        svcStoreTitle: 'E-Commerce Stores',
+        svcStoreDesc: 'Full-featured stores with payment gateways, inventory management, and seamless shopping',
+        svcManageTitle: 'Site & Store Management',
+        svcManageDesc: 'Comprehensive management including updates, maintenance, and performance optimization',
+        aboutKicker: 'About Us',
+        aboutTitle: 'We Build Your Digital Presence With Confidence',
+        aboutText: 'Noorei is a digital agency combining creative design with practical technology. We help brands build clear, fast, and audience-focused websites, apps, and e-commerce stores — from initial concept to a fully integrated digital experience.',
+        portfolioTitle: 'Our Portfolio',
+        portfolioSubtitle: 'Selected samples from Noorei digital projects',
+        portfolioTitle1: 'Modern Digital Identity',
+        portfolioDesc1: 'An elegant digital interface reflecting the brand personality',
+        portfolioTitle2: 'Smart App Experience',
+        portfolioDesc2: 'A user-friendly app interface with smooth mobile experience',
+        portfolioTitle3: 'Complete E-Commerce Store',
+        portfolioDesc3: 'An online store with clear navigation and comfortable shopping',
+        contactTitle: 'Contact Us',
+        labelName: 'Name', labelEmail: 'Email', labelPhone: 'Phone',
+        labelService: 'Service Needed', labelMessage: 'Your Message',
+        submitBtn: 'Submit Request',
+        footerText: '© 2026 Noorei — All Rights Reserved',
+        successMsg: 'Your request was sent successfully! We will contact you soon.',
+        errorMsg: 'An error occurred, please try again.',
+        selectPlaceholder: 'Select a service',
+        optWeb: 'Website Design', optApp: 'App Development', optStore: 'E-Commerce Store', optManage: 'Site & Store Management'
+      }
+    };
+
+    let currentLang = 'ar';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      const html = document.documentElement;
+      html.lang = lang === 'ar' ? 'ar' : 'en';
+      html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle').textContent = t.langBtn;
+
+      document.querySelectorAll('[data-t]').forEach(el => {
+        const key = el.getAttribute('data-t');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      applyLang(currentLang === 'ar' ? 'en' : 'ar');
+    });
+
+    // Supabase Edge Function configuration.
+    // Use only the Project URL and publishable/anon key here — never a secret/service_role key.
+    const requestApi = {
+      endpoint: 'https://oibnloimkkcpipippsds.supabase.co/functions/v1/submit-request',
+      publishableKey: 'sb_publishable_JeELAyv6NeZZuDTZv3MLZA__WDzJlid'
+    };
+
+    // Contact form
+    const form = document.getElementById('contact-form');
+    const successMsg = document.getElementById('success-msg');
+    const errorMsg = document.getElementById('error-msg');
+    const submitBtn = form.querySelector('[type="submit"]');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.6';
+
+      const data = {
+        name: document.getElementById('c-name').value.trim(),
+        email: document.getElementById('c-email').value.trim(),
+        phone: document.getElementById('c-phone').value.trim(),
+        service: document.getElementById('c-service').value,
+        message: document.getElementById('c-message').value.trim(),
+        submitted_at: new Date().toISOString()
+      };
+
+      try {
+        if (requestApi.endpoint.includes('YOUR_PROJECT_REF') || requestApi.publishableKey.includes('YOUR_SUPABASE')) {
+          throw new Error('Supabase is not configured yet.');
+        }
+
+        const response = await fetch(requestApi.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: requestApi.publishableKey },
+          body: JSON.stringify(data)
+        });
+        if (!response.ok) throw new Error('The request could not be sent.');
+
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        successMsg.textContent = translations[currentLang].successMsg;
+        successMsg.classList.remove('hidden');
+        form.reset();
+      } catch (error) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        errorMsg.textContent = translations[currentLang].errorMsg;
+        errorMsg.classList.remove('hidden');
+        console.error(error);
+      }
+    });
+  </script>
+
+</body>
+</html>
